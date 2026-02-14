@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ochh ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff6a88,#ff99ac,#ffc3a0);
+}
+
+/* ===== SURPRISE ===== */
+.surprise{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#000,#1a001a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  color:white;
+  text-align:center;
+}
+
+.surprise button{
+  padding:18px 40px;
+  font-size:22px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#ff2d55,#ff7eb3);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,0,85,.6);
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* ===== MAIN ===== */
+.container{
+  position:relative;
+  z-index:50;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  font-size:clamp(28px,4vw,52px);
+  color:white;
+  text-shadow:0 0 25px rgba(255,255,255,.9);
+  margin-bottom:30px;
+}
+
+.buttons{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+button{
+  padding:14px 32px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.yes{
+  background:linear-gradient(45deg,#ff2d55,#ff7eb3);
+  color:white;
+}
+
+.no{
+  background:#222;
+  color:white;
+  position:fixed;
+  z-index:60;
+  transition:all .25s ease;
+}
+
+/* ===== PARALLAX FLOATING IMAGES ===== */
+.main-img{
+  position:fixed;
+  border-radius:18px;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+  pointer-events:none;
+  opacity:.95;
+  will-change: transform;
+  animation: floatUp linear infinite;
+}
+
+/* depth float */
+@keyframes floatUp{
+  0%{
+    transform: translateY(120vh) translateX(0) rotate(0deg) scale(.8);
+    opacity:0;
+  }
+  10%{opacity:.95;}
+  50%{
+    transform: translateY(40vh) translateX(40px) rotate(6deg) scale(1);
+  }
+  100%{
+    transform: translateY(-120vh) translateX(-40px) rotate(-6deg) scale(1.05);
+    opacity:0;
+  }
+}
+
+/* ===== CELEBRATION ===== */
+.celebration{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 30%, #ff4d6d55, transparent),
+    radial-gradient(circle at 70% 70%, #ffd70055, transparent),
+    radial-gradient(circle,#ff4d6d,#000);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:1000;
+  color:white;
+  text-align:center;
+}
+
+.show{ display:flex !important; }
+
+/* ===== SPARKS ===== */
+.spark{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:gold;
+  border-radius:50%;
+  animation:sparkFly linear forwards;
+}
+
+@keyframes sparkFly{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* 💋 EMOJI */
+.kiss-emoji{
+  position:fixed;
+  pointer-events:none;
+  z-index:2000;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="Konte Chupu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="surprise" id="surprise">
+  <h1 style="margin-bottom:30px;">Hey Ochh… I have a surprise for you 🎁</h1>
+  <button onclick="openSurprise()">Open Surprise ❤️</button>
+</div>
+
+<!-- ⭐ YOUR 10 IMAGES -->
+<img src="img1.jpg" class="main-img">
+<img src="img2.jpg" class="main-img">
+<img src="img3.jpg" class="main-img">
+<img src="img4.jpg" class="main-img">
+<img src="img5.jpg" class="main-img">
+<img src="img6.jpg" class="main-img">
+<img src="img7.jpg" class="main-img">
+<img src="img8.jpg" class="main-img">
+<img src="img9.jpg" class="main-img">
+<img src="img10.jpg" class="main-img">
+
+<div class="container">
+  <h1>Ochh… will you be my Valentine? ❤️</h1>
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES 💖</button>
+    <button class="no" id="noBtn">NO 😜</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h1>You Said YES! 💖💖💖</h1>
+</div>
+
+<script>
+const music=document.getElementById('music');
+
+/* 🎁 OPEN */
+function openSurprise(){
+  document.getElementById('surprise').style.display='none';
+  music.play().catch(()=>{});
+}
+
+/* ⭐ PARALLAX DEPTH SETUP */
+document.querySelectorAll('.main-img').forEach(img=>{
+  const depth=Math.random();
+
+  // parallax size
+  const size=80 + depth*90;
+  img.style.width=size+'px';
+
+  // horizontal spread
+  img.style.left=Math.random()*95+'vw';
+  img.style.top='110vh';
+
+  // speed by depth
+  const duration=10 + (1-depth)*15;
+  img.style.animationDuration=duration+'s';
+
+  // stagger
+  img.style.animationDelay=(-Math.random()*20)+'s';
+
+  // z-depth
+  img.style.zIndex=Math.floor(depth*10);
+});
+
+/* 😈 NO BUTTON */
+const noBtn=document.getElementById('noBtn');
+
+function moveNo(){
+  const w=window.innerWidth-noBtn.offsetWidth-20;
+  const h=window.innerHeight-noBtn.offsetHeight-20;
+  noBtn.style.left=Math.random()*w+'px';
+  noBtn.style.top=Math.random()*h+'px';
+}
+
+setInterval(moveNo,1400);
+moveNo();
+
+document.addEventListener('mousemove',e=>{
+  const rect=noBtn.getBoundingClientRect();
+  const dx=e.clientX-(rect.left+rect.width/2);
+  const dy=e.clientY-(rect.top+rect.height/2);
+  const dist=Math.sqrt(dx*dx+dy*dy);
+  if(dist<140) moveNo();
+});
+
+/* 💖 YES */
+function sayYes(){
+  document.getElementById('celebration').classList.add('show');
+
+  /* ✨ sparks */
+  setInterval(()=>{
+    const s=document.createElement('div');
+    s.className='spark';
+    s.style.left=Math.random()*100+'vw';
+    s.style.bottom='0px';
+    s.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+  },80);
+
+  /* 💋 kiss rain */
+  const kissFaces=['😘','😚','😙'];
+
+  setInterval(()=>{
+    const k=document.createElement('div');
+    k.className='kiss-emoji';
+    k.innerHTML=kissFaces[Math.floor(Math.random()*kissFaces.length)];
+    k.style.fontSize=(26+Math.random()*34)+'px';
+    k.style.left=Math.random()*100+'vw';
+    k.style.top='110vh';
+
+    k.animate([
+      {transform:'translateY(0) scale(.7)',opacity:1},
+      {transform:`translate(${Math.random()*200-100}px,-40vh) scale(1.1)`,opacity:.95},
+      {transform:`translate(${Math.random()*300-150}px,-110vh) scale(1.4)`,opacity:0}
+    ],{
+      duration:5000+Math.random()*3000,
+      easing:'ease-out'
+    });
+
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),9000);
+  },180);
+}
+</script>
+
+</body>
+</html>
